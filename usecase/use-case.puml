@@ -1,0 +1,39 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Клієнт\n(CUSTOMER)" as Client
+actor "Робітник\n(EMPLOYEE)" as Worker
+actor "Адміністратор\n(EMPLOYEE, job_title = admin)" as Admin
+
+Admin --|> Worker
+
+rectangle "Онлайн-магазин з бронюванням" {
+  usecase "UC-01 Вхід в систему" as UC01
+  usecase "UC-02 Забронювати товар/товари" as UC02
+  usecase "UC-03 Переглянути свої бронювання" as UC03
+  usecase "UC-04 Видати товар/товари" as UC04
+  usecase "UC-05 Відмінити бронь" as UC05
+  usecase "UC-06 Прийняти товар/товари на точці видачі" as UC06
+  usecase "UC-07 Слідкувати за наявністю товару на точці" as UC07
+  usecase "UC-08 Повертати товар/товари з простроченого бронювання в залишок" as UC08
+}
+
+Client -- UC02
+Client -- UC03
+Client -- UC05
+Worker -- UC04
+UC04 -- Client
+Admin -- UC06
+Admin -- UC07
+Admin -- UC08
+
+UC02 ..> UC01 : <<include>>
+UC03 ..> UC01 : <<include>>
+UC04 ..> UC01 : <<include>>
+UC06 ..> UC01 : <<include>>
+UC07 ..> UC01 : <<include>>
+
+UC05 ..> UC03 : <<extend>>
+UC08 ..> UC07 : <<extend>>
+@enduml
