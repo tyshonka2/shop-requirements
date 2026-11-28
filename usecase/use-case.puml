@@ -34,6 +34,6 @@ UC06 ..> UC01 : <<include>>
 UC07 ..> UC01 : <<include>>
 UC08 ..> UC01 : <<include>>
 
-UC05 ..> UC03 : <<extend>>
-UC08 ..> UC07 : <<extend>>
+UC05 ..> UC03 : <<extend>>\n[бронь має статус accepted]
+UC08 ..> UC07 : <<extend>>\n[знайдено бронь зі статусом expired]
 @enduml
